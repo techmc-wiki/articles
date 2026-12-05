@@ -1,0 +1,182 @@
+name: Content CI
+
+# This repository is the only place that knows whether a push changed what the
+# site renders or what the books contain. One workflow decides that once, then
+# asks each consumer in techmc-wiki/gtmc to do its part; duplicate work is
+# handled on the receiving side.
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-ci
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      book: ${{ steps.inspect.outputs.book }}
+      site: ${{ steps.inspect.outputs.site }}
+    steps:
+      - name: Check out the pushed revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+
+      - name: Detect content changes
+        id: inspect
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+
+          emit() {
+            echo "book=$1" >> "$GITHUB_OUTPUT"
+            echo "site=$2" >> "$GITHUB_OUTPUT"
+          }
+
+          # A manual run has no diff to inspect; republish both consumers.
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then
+            echo "Manual run: publishing the site and the books."
+            emit true true
+            exit 0
+          fi
+
+          zero=0000000000000000000000000000000000000000
+
+          # A push that creates or deletes the branch carries no usable range.
+          if [[ "$BEFORE" == "$zero" || "$AFTER" == "$zero" ]]; then
+            echo "Push has no usable before/after; nothing to publish."
+            emit false false
+            exit 0
+          fi
+
+          # Re-pushing the same tip: the tree cannot have moved.
+          if [[ "$BEFORE" == "$AFTER" ]]; then
+            echo "Push did not move the branch tip; nothing to publish."
+            emit false false
+            exit 0
+          fi
+
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+          fi
+
+          # A rebase, force-push, or branch rewrite is not the incremental push
+          # this trigger is written for. The trees are still compared below.
+          if ! git merge-base --is-ancestor "$BEFORE" "$AFTER"; then
+            echo "warning: push rewrote history; comparing trees instead of the commit range."
+          fi
+
+          # Metadata never reaches an edition, and `_Drafts` is excluded from
+          # the manifest. A push touching only those leaves the books intact.
+          changed_books="$(
+            git diff --name-only "$BEFORE" "$AFTER" -- . \
+              ':(exclude).github/**' \
+              ':(exclude).omo/**' \
+              ':(exclude)_Drafts/**' \
+              ':(exclude)README.md' \
+              ':(exclude)README.zh.md' \
+              ':(exclude)CONTRIBUTING.md' \
+              ':(exclude)CONTRIBUTING_CN.md' \
+              ':(exclude)CODE_OF_CONDUCT.en.md' \
+              ':(exclude)CODE_OF_CONDUCT.zh.md' \
+              ':(exclude)REVIEWERS.md' \
+              ':(exclude)REVIEWERS_CN.zh.md' \
+              ':(exclude)AI_POLICY.zh.md' \
+              ':(exclude)ROADMAP.md' \
+              ':(exclude)LICENSE' \
+              ':(exclude).gitignore' \
+              ':(exclude).markdownlint.jsonc' \
+              ':(exclude).oxfmtrc.json'
+          )"
+
+          # The site stages the contribution guide for the draft editor, so
+          # documents such as CONTRIBUTING.md count here even though they never
+          # reach a book.
+          changed_site="$(
+            git diff --name-only "$BEFORE" "$AFTER" -- . \
+              ':(exclude).github/**' \
+              ':(exclude).omo/**' \
+              ':(exclude)_Drafts/**' \
+              ':(exclude)README.md' \
+              ':(exclude)README.zh.md' \
+              ':(exclude)CODE_OF_CONDUCT.en.md' \
+              ':(exclude)CODE_OF_CONDUCT.zh.md' \
+              ':(exclude)REVIEWERS.md' \
+              ':(exclude)REVIEWERS_CN.zh.md' \
+              ':(exclude)AI_POLICY.zh.md' \
+              ':(exclude)ROADMAP.md' \
+              ':(exclude)LICENSE' \
+              ':(exclude).gitignore' \
+              ':(exclude).markdownlint.jsonc' \
+              ':(exclude).oxfmtrc.json'
+          )"
+
+          if [[ -n "$changed_books" ]]; then
+            echo "Book content changed in:"
+            printf '%s\n' "$changed_books" | sed 's/^/  /' | sed -n '1,20p'
+          else
+            echo "No book content changed."
+          fi
+
+          if [[ -n "$changed_site" ]]; then
+            echo "Site content changed in:"
+            printf '%s\n' "$changed_site" | sed 's/^/  /' | sed -n '1,20p'
+          else
+            echo "No site content changed."
+          fi
+
+          if [[ -n "$changed_books" ]]; then book=true; else book=false; fi
+          if [[ -n "$changed_site" ]]; then site=true; else site=false; fi
+          emit "$book" "$site"
+
+  books:
+    name: Rebuild the books
+    needs: changes
+    if: needs.changes.outputs.book == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the website to rebuild the PDFs
+        env:
+          # PAT with Actions read/write on techmc-wiki/gtmc.
+          GH_TOKEN: ${{ secrets.GTMC_REBUILD_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "GTMC_REBUILD_TOKEN is not set; cannot reach techmc-wiki/gtmc." >&2
+            exit 1
+          fi
+
+          gh workflow run pdf.yml --repo techmc-wiki/gtmc --ref dev
+          echo "Requested a PDF rebuild on techmc-wiki/gtmc."
+
+  site:
+    name: Deploy the website
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Vercel deploy hook
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$VERCEL_DEPLOY_HOOK" ]]; then
+            echo "VERCEL_DEPLOY_HOOK is not set; cannot deploy the website." >&2
+            exit 1
+          fi
+
+          # The hook builds `prod` and refreshes content/articles itself.
+          curl --fail --silent --show-error --request POST "$VERCEL_DEPLOY_HOOK"
