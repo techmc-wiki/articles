@@ -1,0 +1,38 @@
+{
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      2,
+      1,
+      3
+    ]
+  },
+  "defaultRoot": "cold",
+  "actions": {
+    "button": {
+      "type": "button",
+      "at": [
+        0,
+        0,
+        3
+      ],
+      "cutUnpress": true
+    }
+  },
+  "nodes": {
+    "cold": {
+      "on": {
+        "button": {
+          "to": "cold.button"
+        }
+      }
+    },
+    "cold.button": {
+      "stop": true
+    }
+  }
+}

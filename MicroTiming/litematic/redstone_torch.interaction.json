@@ -1,0 +1,83 @@
+{
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      0,
+      2,
+      3
+    ]
+  },
+  "defaultRoot": "cold",
+  "actions": {
+    "door": {
+      "type": "door",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "nodes": {
+    "cold": {
+      "on": {
+        "door": {
+          "to": "cold.door"
+        }
+      }
+    },
+    "cold.door": {
+      "on": {
+        "door": {
+          "to": "cold.door.door"
+        }
+      }
+    },
+    "cold.door.door": {
+      "on": {
+        "door": {
+          "to": "cold.door.door.door"
+        }
+      }
+    },
+    "cold.door.door.door": {
+      "on": {
+        "door": {
+          "to": "cold.door.door.door.door"
+        }
+      }
+    },
+    "cold.door.door.door.door": {
+      "on": {
+        "door": {
+          "to": "cold.door.door.door.door.door"
+        }
+      }
+    },
+    "cold.door.door.door.door.door": {
+      "on": {
+        "door": {
+          "to": "cold.door.door.door.door.door.door"
+        }
+      }
+    },
+    "cold.door.door.door.door.door.door": {
+      "on": {
+        "door": {
+          "to": "cold.door.door.door.door.door.door.door"
+        }
+      }
+    },
+    "cold.door.door.door.door.door.door.door": {
+      "on": {
+        "door": {
+          "to": "cold"
+        }
+      }
+    }
+  }
+}

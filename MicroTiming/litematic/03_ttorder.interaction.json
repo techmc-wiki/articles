@@ -1,0 +1,45 @@
+{
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      2,
+      1,
+      2
+    ]
+  },
+  "defaultRoot": "cold",
+  "actions": {
+    "comparator-button": {
+      "type": "button",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "repeater-button": {
+      "type": "button",
+      "at": [
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "nodes": {
+    "cold": {
+      "on": {
+        "comparator-button": {
+          "to": "cold"
+        },
+        "repeater-button": {
+          "to": "cold"
+        }
+      }
+    }
+  }
+}
