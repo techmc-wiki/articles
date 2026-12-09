@@ -22,6 +22,9 @@
       ]
     }
   },
+  "rules": {
+    "redstoneTorchNoBurnout": true
+  },
   "nodes": {
     "cold": {
       "on": {
@@ -31,48 +34,6 @@
       }
     },
     "cold.door": {
-      "on": {
-        "door": {
-          "to": "cold.door.door"
-        }
-      }
-    },
-    "cold.door.door": {
-      "on": {
-        "door": {
-          "to": "cold.door.door.door"
-        }
-      }
-    },
-    "cold.door.door.door": {
-      "on": {
-        "door": {
-          "to": "cold.door.door.door.door"
-        }
-      }
-    },
-    "cold.door.door.door.door": {
-      "on": {
-        "door": {
-          "to": "cold.door.door.door.door.door"
-        }
-      }
-    },
-    "cold.door.door.door.door.door": {
-      "on": {
-        "door": {
-          "to": "cold.door.door.door.door.door.door"
-        }
-      }
-    },
-    "cold.door.door.door.door.door.door": {
-      "on": {
-        "door": {
-          "to": "cold.door.door.door.door.door.door.door"
-        }
-      }
-    },
-    "cold.door.door.door.door.door.door.door": {
       "on": {
         "door": {
           "to": "cold"
