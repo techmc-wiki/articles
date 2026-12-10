@@ -13,26 +13,29 @@
   },
   "defaultRoot": "cold",
   "actions": {
-    "button": {
-      "type": "button",
+    "lever": {
+      "type": "lever",
       "at": [
         0,
         0,
         3
-      ],
-      "cutUnpress": true
+      ]
     }
   },
   "nodes": {
     "cold": {
       "on": {
-        "button": {
-          "to": "cold.button"
+        "lever": {
+          "to": "cold.lever"
         }
       }
     },
-    "cold.button": {
-      "stop": true
+    "cold.lever": {
+      "on": {
+        "lever": {
+          "to": "cold"
+        }
+      }
     }
   }
 }
