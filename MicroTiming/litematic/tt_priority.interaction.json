@@ -1,0 +1,56 @@
+{
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      3,
+      0,
+      4
+    ]
+  },
+  "defaultRoot": "cold",
+  "actions": {
+    "note-repeater": {
+      "type": "note_block",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "note-comparator": {
+      "type": "note_block",
+      "at": [
+        0,
+        0,
+        2
+      ]
+    },
+    "note-priority": {
+      "type": "note_block",
+      "at": [
+        0,
+        0,
+        4
+      ]
+    }
+  },
+  "nodes": {
+    "cold": {
+      "on": {
+        "note-repeater": {
+          "to": "cold"
+        },
+        "note-comparator": {
+          "to": "cold"
+        },
+        "note-priority": {
+          "to": "cold"
+        }
+      }
+    }
+  }
+}

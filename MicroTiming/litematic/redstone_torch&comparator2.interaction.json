@@ -1,0 +1,45 @@
+{
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      2,
+      2,
+      5
+    ]
+  },
+  "defaultRoot": "cold",
+  "actions": {
+    "torch-note": {
+      "type": "note_block",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "comparator-note": {
+      "type": "note_block",
+      "at": [
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "nodes": {
+    "cold": {
+      "on": {
+        "torch-note": {
+          "to": "cold"
+        },
+        "comparator-note": {
+          "to": "cold"
+        }
+      }
+    }
+  }
+}

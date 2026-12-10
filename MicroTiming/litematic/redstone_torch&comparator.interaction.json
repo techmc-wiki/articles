@@ -1,0 +1,37 @@
+{
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      2,
+      2,
+      3
+    ]
+  },
+  "defaultRoot": "cold",
+  "rules": {
+    "redstoneTorchNoBurnout": true
+  },
+  "actions": {
+    "torch-door": {
+      "type": "door",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "comparator-door": {
+      "type": "door",
+      "at": [
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "explore": {}
+}
