@@ -30,16 +30,14 @@ GTMC 网站章节、待审草稿与翻译的数据源。
 本仓库存放 GTMC 教科书的全部文章。它是一个**内容仓库**——纯 Markdown 加 YAML frontmatter，按章节目录组织。[网站仓库](https://github.com/techmc-wiki/gtmc)以 Git 子模块的方式引入本仓库，并通过其内容流水线进行渲染。
 
 > [!NOTE]
-> 寻找网站代码、文章阅读器或草稿编辑器？它们在 [`techmc-wiki/gtmc`](https://github.com/techmc-wiki/gtmc)。
+> 网站代码和文章阅读器见 [`techmc-wiki/gtmc`](https://github.com/techmc-wiki/gtmc)。
 
 ## 投稿
 
-有两条路径，最终都会向本仓库发起一个 Pull Request：
-
-- `>> ON THE SITE` —— 在 [techmc.wiki](https://techmc.wiki) 登录，使用站内编辑器撰写并提交。网站会自动开 PR 并保持同步。
-- `>> LOCAL + GIT` —— Fork 仓库，本地以正确的 frontmatter 撰写 Markdown，推送后手动开 PR。
-
-评审者会批准、请求修改或关闭 PR。批准并合并后，文章会随下一次站点部署上线。
+1. 登录 GitHub，在 [github.dev 中打开文章仓库](https://github.dev/techmc-wiki/articles)，或用 Git 克隆到本地。在自己的 fork 中从 `main` 新建分支。有写入权限也可以直接在本仓库新建分支。
+2. 编辑 Markdown，把图片放到文章同级的 `img/` 目录。想边写边预览，可以安装 [GTMC Authoring Tools](https://marketplace.visualstudio.com/items?itemName=techmcwiki.authoring)（`techmcwiki.authoring`）扩展，不安装也能投稿。
+3. 一起提交文章和图片，再推送到你的分支。**推送后，提交记录即公开**，即使是在公开的 fork 中或只创建了草稿 PR。
+4. 用自己的 GitHub 账号向 `techmc-wiki/articles:main` 发起 Pull Request（PR）。在[网站预览页](https://www.techmc.wiki/zh/preview/pr)输入 PR 链接或编号。根据评审意见修改后，推送到同一分支。PR 合并且网站部署后，文章才会上线。
 
 > [!TIP]
 > 完整的投稿流程、frontmatter Schema、slug 规则，以及我们的 Markdown 扩展（callout、彩色文本、`:hidden[...]`、`[@name]` 提及、`:advanced` 标题、`::litematica{...}` 原理图）均记录在 [`CONTRIBUTING_CN.md`](CONTRIBUTING_CN.md) 中。首次投稿前请先阅读。
@@ -104,11 +102,11 @@ title: Basics and Structure
 
 GTMC 采用扁平结构：只有**评审者**与**作者**两类角色。评审者从作者团队中轮值产生，负责把控写作规范、事实核查并合并 PR。外部贡献者与作者享受同等待遇。
 
-当前评审者名单见 [`REVIEWERS_CN.zh.md`](REVIEWERS_CN.zh.md)，社区行为准则见 [`CODE_OF_CONDUCT_CN.zh.md`](CODE_OF_CONDUCT_CN.zh.md)。
+当前评审者名单见 [`REVIEWERS_CN.zh.md`](REVIEWERS_CN.zh.md)，社区行为准则见 [`CODE_OF_CONDUCT.zh.md`](CODE_OF_CONDUCT.zh.md)。
 
 ## Git 规范
 
-如果你在网站上撰稿，编辑器会替你处理 Git。如果选择从命令行推送，请遵循以下规范，便于 PR 顺利合入：
+无论使用 github.dev 还是本地 Git，请遵循以下规范：
 
 - **遵循 Conventional 风格的提交信息** —— `scope: subject`。例：`entity-ai: add pathfinding walkthrough`。`Update` 之类的笼统信息不被接受。
 - **默认 squash 合并** —— 让 `main` 保持线性历史。Rebase 合并仅在分支具备格式优良且有价值的历史时才考虑。

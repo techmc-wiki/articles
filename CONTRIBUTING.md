@@ -24,12 +24,20 @@ Reviewers are responsible for:
 
 ## Submission Workflow
 
-Submitting an article is straightforward:
+Sign in to GitHub. You can write and submit from your browser without installing Git.
 
-1. Submit via the website or GitHub to request a review. You can operate directly on the website, or edit locally and push to GitHub.
-2. Fill out the frontmatter (the metadata block) at the top of your markdown file.
-3. Write your article using standard Markdown alongside our supported custom syntax (see below).
-4. Submit a Pull Request (PR) through the website or GitHub to request a review.
+1. **Create a branch.** Open [Articles in github.dev](https://github.dev/techmc-wiki/articles). Select `main` at the bottom left, then **Create new branch**. If you don’t have write access, accept GitHub’s fork prompt or [create a fork](https://github.com/techmc-wiki/articles/fork) and work on a branch there. For local Git, clone the repository you can push to and create a branch from `main`.
+2. **Edit the article.** Open the existing file or create one in its chapter folder. Keep the filename and `slug` for routine edits. For new files, follow the [frontmatter guide](#frontmatter-guide) for Chinese sources (`.zh.md`) or English translations (`.en.md`).
+3. **Add images.** Drag files into the `img/` folder beside the article in Explorer, or copy them there locally. Link each image with a relative path and descriptive alt text, for example `![Top view of the tree farm](./img/tree-layout.png)`.
+4. **Preview as you write (optional).** Install [GTMC Authoring Tools](https://marketplace.visualstudio.com/items?itemName=techmcwiki.authoring) (`techmcwiki.authoring`) in github.dev or VS Code for live preview. You can also wait for the website preview below.
+
+> [!IMPORTANT]
+> Uncommitted github.dev edits stay in this browser profile. Clearing site data can erase them. **Pushing to this repository or a public fork makes commits public immediately**, even before review or in a draft PR. Check the files, author name and commit email first. Use a [GitHub no-reply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) to keep your email private.
+
+5. **Commit and push.** In **Source Control**, review the changes and select **+** beside each file to stage it, including images. Enter a [descriptive message](#clear-commit-messages) and select **Commit & Push**. With local Git, stage the same files, commit and push your branch.
+6. **Open your pull request (PR).** From your own GitHub account, [compare branches](https://github.com/techmc-wiki/articles/compare). Set the base to `techmc-wiki/articles:main` and compare against your branch. Describe the change and choose **Create draft pull request** if you want to preview before requesting review.
+7. **Preview and request review.** Paste the PR URL or number into the [GTMC preview form](https://www.techmc.wiki/en/preview/pr), select the article and check headings, links and images. For a draft PR, select **Ready for review** on GitHub when you’re ready.
+8. **Revise the same PR.** Press `.` on the GitHub PR page to open its branch in github.dev, or switch to that branch locally. Commit and push your revisions there, reload the preview and reply to reviewers. The published article changes only after merge and deployment.
 
 ## Frontmatter Guide
 
@@ -189,7 +197,7 @@ public void tick() {
 | `file` | Yes | Source path. It may be supplied without `lines`. |
 | `lines` | Yes | A positive line number (`42`) or ascending range (`42-57`). It may be supplied without `file`. |
 
-In the web editor, type ```` ```java ```` and press `Ctrl+Space` to see the Java metadata completions. Invalid fields, duplicate fields, malformed tool versions, and invalid line ranges are marked in the editor before submission. Metadata values cannot contain whitespace; keep each field as one token.
+Metadata values cannot contain whitespace. Keep each field as one token.
 
 The website uses this metadata for the code block's displayed source basis and for PDF output. It does not turn the source path into a link, so include a repository or source link in the surrounding prose when readers need one.
 
@@ -275,9 +283,7 @@ This renders as an interactive annotation showing the person's profile image, na
 
 ## Git Standards
 
-We do not strictly require contributors to possess Git knowledge. If you use our [online editor](https://techmc.wiki), Git and Pull Requests are handled entirely as the backend, meaning you won't need to manually deal with commits.
-
-However, if you are editing files locally and pushing to GitHub, you must follow these standards to ensure your PR merges smoothly:
+These standards apply whether you use github.dev or local Git.
 
 ### Clear Commit Messages
 
