@@ -12,7 +12,7 @@ skip: true
 
 ## 管理结构
 
-关于管理模式的细则，查看[文章编辑文档](REVIEWERS_CN.md)。
+关于管理模式的细则，查看[文章编辑文档](REVIEWERS_CN.zh.md)。
 
 本项目采用扁平化的组织结构。仅设有两种角色：文章编辑和贡献者。
 文章编辑由内部作者团队轮流担任。除此之外，外部贡献者与内部作者之间没有层级上的区别。
@@ -26,12 +26,20 @@ skip: true
 
 ## 提交工作流
 
-提交一篇文章非常简单：
+登录 GitHub 后，你可以直接在浏览器中写作和投稿，无需安装 Git。
 
-1. 通过网站或 GitHub 提交以请求审核。你可以直接在网站上操作，或者在本地编辑后推送到 GitHub。
-2. 填写 Frontmatter（元数据），即 Markdown 文件顶部的信息块。
-3. 编写正文，你可以使用标准的 Markdown 语法以及我们支持的自定义语法（见下文）。
-4. 提交 Pull Request (PR)，通过网站或 GitHub 提交以请求审核。
+1. **新建分支。** 在 [github.dev 中打开文章仓库](https://github.dev/techmc-wiki/articles)，点击左下角的 `main`，选择 **Create new branch**。如果没有写入权限，按 GitHub 提示创建 fork，或[手动创建 fork](https://github.com/techmc-wiki/articles/fork)，然后在自己的 fork 中新建分支。使用本地 Git 时，克隆你有权推送的仓库，从 `main` 新建分支。
+2. **编辑文章。** 打开已有文件，或在对应的章节目录中新建文件。一般修改请保留原文件名和 `slug`。新建中文源文（`.zh.md`）或英文译文（`.en.md`）时，请按 [Frontmatter 指南](#frontmatter-指南)填写元数据。
+3. **添加图片。** 在资源管理器中，把电脑上的图片拖入文章同级的 `img/` 目录，也可以在本地将图片复制到该目录。用相对路径引用图片，在方括号内写明图片内容，例如 `![树场俯视图](./img/tree-layout.png)`。
+4. **实时预览（可选）。** 在 github.dev 或 VS Code 中安装 [GTMC Authoring Tools](https://marketplace.visualstudio.com/items?itemName=techmcwiki.authoring)（`techmcwiki.authoring`）扩展即可边写边预览。也可以跳过这一步，创建 PR 后再到网站预览。
+
+> [!IMPORTANT]
+> github.dev 中尚未提交的修改只保存在当前浏览器的用户配置中，清除网站数据可能会丢失这些修改。**推送到本仓库或公开的 fork 后，提交记录立即公开**，即使尚未评审或 PR 仍是草稿。推送前请检查文件、作者名和提交邮箱。若不想公开个人邮箱，可使用 [GitHub 提供的 no-reply 地址](https://docs.github.com/zh/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)。
+
+5. **提交并推送。** 在 **Source Control** 中检查改动，点击每个待提交文件旁的 **+** 将其暂存，别漏掉图片。填写[清晰的提交信息](#清晰的提交信息)，选择 **Commit & Push**。使用本地 Git 时，同样要暂存文件、提交并推送到自己的分支。
+6. **发起 Pull Request（PR）。** 用自己的 GitHub 账号打开[分支比较页](https://github.com/techmc-wiki/articles/compare)。目标分支（base）选 `techmc-wiki/articles:main`，来源分支（compare）选自己的分支。写明改动内容。想先预览再请求评审，可选择 **Create draft pull request** 创建草稿 PR。
+7. **预览并请求评审。** 在 [GTMC 预览页](https://www.techmc.wiki/zh/preview/pr)输入 PR 链接或编号，选择文章，检查标题、链接和图片。如果是草稿 PR，确认无误后在 GitHub 上点击 **Ready for review**。
+8. **在原 PR 中修订。** 在 GitHub 的 PR 页面按 `.` 即可在 github.dev 打开该分支，也可以在本地切换到该分支。根据评审意见修改，提交并推送到同一分支，刷新预览后回复评审者。PR 合并且网站部署后，正式页面才会更新。
 
 ## Frontmatter 指南
 
@@ -188,7 +196,7 @@ public void tick() {
 | `file` | 是 | 源码路径。可以单独提供，不要求同时填写 `lines`。 |
 | `lines` | 是 | 正整数行号（`42`）或递增范围（`42-57`）。可以单独提供，不要求同时填写 `file`。 |
 
-在网页编辑器中输入 ```` ```java ```` 并按下 `Ctrl+Space`，即可查看 Java 元数据补全。无效字段、重复字段、格式错误的工具版本以及无效的行号范围会在提交前由编辑器标记。元数据值不能包含空格；请将每个字段保持为一个 token。
+元数据值不能包含空白字符。请用空格分隔各字段。
 
 网站会使用这些元数据显示代码块的源码来源，并将其带入 PDF 输出。源码路径不会自动变成链接；如果读者需要源码链接，请在周围正文中补充仓库或源码链接。
 
@@ -274,9 +282,7 @@ public void tick() {
 
 ## Git 与 PR 规范
 
-我们不强制要求贡献者掌握 Git 知识。如果你使用我们的[在线编辑器](https://techmc.wiki)，Git 和 Pull Request (PR) 流程将完全作为后端自动处理，这意味着你无需手动处理提交。
-
-但是，如果你在本地编辑文件并推送到 GitHub，请务必遵守以下规范以确保你的 PR 能顺利合并：
+以下规范适用于 github.dev 和本地 Git。
 
 ### 清晰的提交信息
 

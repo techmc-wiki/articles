@@ -30,16 +30,14 @@ Data source for GTMC chapters, proposed drafts, and translations on the website.
 This repository holds every article in the GTMC textbook. It is a _data repo_ — pure Markdown plus YAML frontmatter, organized into chapter directories. The [website](https://github.com/techmc-wiki/gtmc) consumes this repo as a Git submodule and renders it through its content pipeline.
 
 > [!NOTE]
-> Looking for the website code, the article reader, or the draft editor? Those live in [`techmc-wiki/gtmc`](https://github.com/techmc-wiki/gtmc).
+> The website code and article reader live in [`techmc-wiki/gtmc`](https://github.com/techmc-wiki/gtmc).
 
 ## Submitting an article
 
-You have two paths, both ending in a Pull Request against this repo:
-
-- `>> ON THE SITE` — sign in at [techmc.wiki](https://techmc.wiki), draft in the in-browser editor, and submit. The site opens and syncs a PR here for you.
-- `>> LOCAL + GIT` — fork, write Markdown with the right frontmatter, push, and open a PR by hand.
-
-Reviewers approve, request changes, or close the PR. Approval merges the article and it goes live on the next site deploy.
+1. Sign in to GitHub and open [Articles in github.dev](https://github.dev/techmc-wiki/articles), or clone it locally with Git. Create a branch from `main` in your fork or here if you have write access.
+2. Edit the Markdown and add images to `img/` beside the article. For live preview, you can install [GTMC Authoring Tools](https://marketplace.visualstudio.com/items?itemName=techmcwiki.authoring) (`techmcwiki.authoring`). It’s optional.
+3. Commit the article and images, then push your branch. **Pushed commits are public**, even in a public fork or a draft pull request (PR).
+4. Open a PR from your own GitHub account against `techmc-wiki/articles:main`. Enter its URL or number in the [website preview](https://www.techmc.wiki/en/preview/pr). Push revisions to the same branch. The article goes live after merge and deployment.
 
 > [!TIP]
 > Full submission flow, frontmatter schema, slug rules, and our custom Markdown extensions (callouts, colored text, `:hidden[...]`, `[@name]` mentions, `:advanced` headings, `::litematica{...}` schematics) are documented in [`CONTRIBUTING.md`](CONTRIBUTING.md). Read it before your first PR.
@@ -108,7 +106,7 @@ See [`REVIEWERS.md`](REVIEWERS.md) for the active reviewer roster and [`CODE_OF_
 
 ## Git rules
 
-If you draft on the site, the editor handles Git for you. If you push from the command line, follow these conventions so PRs merge cleanly:
+Follow these conventions in both github.dev and local Git:
 
 - **Conventional-style commits** — `scope: subject`. Example: `entity-ai: add pathfinding walkthrough`. Generic messages like `Update` are not accepted.
 - **Squash merges by default** — keeps `main` linear. Rebase merges are reserved for branches with exceptionally well-structured history.
